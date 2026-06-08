@@ -8,7 +8,7 @@ The Ontology provides a Namespace within the DLR Dataspace
 
 ### URN vs IRI Resolution
 
-To keep the two models seperate, butinteroperable, NeMo.bil will be provided with its own namespace within the DLR Dataspace.
+To keep the two models seperate, but interoperable, NeMo.bil will be provided with its own namespace within the DLR Dataspace.
 
 
 
