@@ -1,0 +1,430 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http:www.dlr-woods.de/NeMo#"
+     xml:base="http:www.dlr-woods.de/NeMo"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:www="https://www.commoncoreontologies.org/"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:nemo="http:www.dlr-woods.de/NeMo"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:terms="http://purl.org/dc/terms/">
+    <owl:Ontology rdf:about="http://www.dlr-woods.de/NeMo">
+        <owl:versionIRI rdf:resource="http://www.dlr-woods.de/NeMo/0.0.1"/>
+        <owl:imports rdf:resource="http://www.intermodal_ontology.de/core/0.0.1"/>
+        <rdfs:label xml:lang="en">NeMo.bil Ontology</rdfs:label>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#hasTripStatus -->
+
+    <owl:ObjectProperty rdf:about="http://www.dlr-woods.de/NeMo#hasTripStatus">
+        <rdfs:domain rdf:resource="http://www.dlr-woods.de/NeMo#Trip"/>
+        <rdfs:range rdf:resource="http://www.dlr-woods.de/NeMo#TripStatus"/>
+        <rdfs:label xml:lang="en">has trip status</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#costs -->
+
+    <owl:DatatypeProperty rdf:about="http://www.dlr-woods.de/NeMo#costs">
+        <rdfs:domain rdf:resource="http://www.dlr-woods.de/NeMo#Trip"/>
+        <rdfs:range>
+            <rdfs:Datatype>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#float"/>
+                    <rdf:Description rdf:about="http://www.w3.org/2001/XMLSchema#int"/>
+                </owl:unionOf>
+            </rdfs:Datatype>
+        </rdfs:range>
+        <rdfs:label xml:lang="en">costs</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#expectedDistance -->
+
+    <owl:DatatypeProperty rdf:about="http://www.dlr-woods.de/NeMo#expectedDistance">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.dlr-woods.de/NeMo#Trip"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:label xml:lang="en">expected distance</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#expectedDrivingTime -->
+
+    <owl:DatatypeProperty rdf:about="http://www.dlr-woods.de/NeMo#expectedDrivingTime">
+        <rdfs:domain rdf:resource="http://www.dlr-woods.de/NeMo#Trip"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:label xml:lang="en">expected driving time</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#expectedEnergyRequired -->
+
+    <owl:DatatypeProperty rdf:about="http://www.dlr-woods.de/NeMo#expectedEnergyRequired">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.dlr-woods.de/NeMo#Trip"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#float"/>
+        <rdfs:label xml:lang="en">expected energy required</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#lugaggeNumber -->
+
+    <owl:DatatypeProperty rdf:about="http://www.dlr-woods.de/NeMo#lugaggeNumber">
+        <rdfs:domain rdf:resource="http://www.dlr-woods.de/NeMo#Trip"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#int"/>
+        <rdfs:label xml:lang="en">luggage number</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#requestedAdults -->
+
+    <owl:DatatypeProperty rdf:about="http://www.dlr-woods.de/NeMo#requestedAdults">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.dlr-woods.de/NeMo#Trip"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#int"/>
+        <rdfs:label xml:lang="en">requested adults</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#requestedChilds -->
+
+    <owl:DatatypeProperty rdf:about="http://www.dlr-woods.de/NeMo#requestedChilds">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.dlr-woods.de/NeMo#Trip"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#int"/>
+        <rdfs:label xml:lang="en">requested adults</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#Cab -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#Cab">
+        <rdfs:subClassOf rdf:resource="http://www.dlr-woods.de/NeMo#NeMo_Vehicle"/>
+        <rdfs:label xml:lang="en">cab</rdfs:label>
+        <skos:definition xml:lang="en">a cab is a nemo vehicle, that is powered by an electric engine.</skos:definition>
+        <skos:prefLabel xml:lang="en">cab</skos:prefLabel>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#CarpoolInformation -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#CarpoolInformation">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+        <rdfs:label xml:lang="en">carpool information</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#CustomerPreferences -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#CustomerPreferences">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000019"/>
+        <rdfs:label xml:lang="en">customer preferences</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#HydrogenTank -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#HydrogenTank">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000030"/>
+        <rdfs:label xml:lang="en">hydrogen tank</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#NeMo_Vehicle -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#NeMo_Vehicle">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#LandBasedVehicle"/>
+        <rdfs:label xml:lang="en">nemo vehicle</rdfs:label>
+        <skos:prefLabel xml:lang="en">vehicle</skos:prefLabel>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#NotificationPayload -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#NotificationPayload">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+        <rdfs:label xml:lang="en">notification payload</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#PaymentStatus -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#PaymentStatus">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000019"/>
+        <rdfs:label xml:lang="en">payment status</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#PickupTime -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#PickupTime">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#DepartureTime"/>
+        <rdfs:label xml:lang="en">pick up time</rdfs:label>
+        <skos:definition xml:lang="en">the pick up time is the planned point in time, in which a NeMo user is picked up.</skos:definition>
+        <skos:editorialNote xml:lang="en">Planned time of user pickup</skos:editorialNote>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#Pro -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#Pro">
+        <rdfs:subClassOf rdf:resource="http://www.dlr-woods.de/NeMo#NeMo_Vehicle"/>
+        <rdfs:label xml:lang="en">pro</rdfs:label>
+        <skos:definition xml:lang="en">a pro is a nemo vehicle, that is powered by a hydrogen engine</skos:definition>
+        <skos:prefLabel xml:lang="en">pro</skos:prefLabel>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#Skill -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#Skill">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000019"/>
+        <rdfs:comment xml:lang="en">Skills and features, which can be fulfilled by vehicles</rdfs:comment>
+        <rdfs:label xml:lang="en">skill</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#TargetTime -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#TargetTime">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#ArrivalTime"/>
+        <rdfs:label xml:lang="en">target time</rdfs:label>
+        <skos:editorialNote xml:lang="en">Planned time of user dropoff</skos:editorialNote>
+        <skos:editorialNote xml:lang="en">the target time is the planned time for a NeMo.bil user to be dropped of at the drop off location</skos:editorialNote>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#TemperatureSensor -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#TemperatureSensor">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000030"/>
+        <rdfs:label xml:lang="en">temperature sensor</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#Trip -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#Trip">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.intermodal_ontology.de/core#Journey"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000153"/>
+                        <owl:allValuesFrom rdf:resource="http://www.dlr-woods.de/NeMo#TripTime"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#Journey"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.dlr-woods.de/NeMo#hasTripStatus"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.dlr-woods.de/NeMo#TripStatus"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">trip</rdfs:label>
+        <skos:definition xml:lang="en">a trip is a journey made by the one or more NeMo.bil Vehicles</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#TripStatus -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#TripStatus">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000019"/>
+        <rdfs:label xml:lang="en">trip status</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#TripTime -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#TripTime">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#JourneyTime"/>
+        <rdfs:label xml:lang="en">trip time</rdfs:label>
+        <skos:definition xml:lang="en">the trip time is the journey time of a nemo trip</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#User -->
+
+    <owl:Class rdf:about="http://www.dlr-woods.de/NeMo#User">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#MovableAgent"/>
+        <rdfs:label xml:lang="en">user</rdfs:label>
+        <skos:definition xml:lang="en">A user of the NeMo.bil services</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://purl.org/geojson/vocab#LineString -->
+
+    <rdf:Description rdf:about="https://purl.org/geojson/vocab#LineString">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000026"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://purl.org/geojson/vocab#MultiLineString -->
+
+    <rdf:Description rdf:about="https://purl.org/geojson/vocab#MultiLineString">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000026"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://purl.org/geojson/vocab#MultiPoint -->
+
+    <rdf:Description rdf:about="https://purl.org/geojson/vocab#MultiPoint">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000018"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://purl.org/geojson/vocab#Point -->
+
+    <rdf:Description rdf:about="https://purl.org/geojson/vocab#Point">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000018"/>
+    </rdf:Description>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#Cancelled -->
+
+    <owl:NamedIndividual rdf:about="http://www.dlr-woods.de/NeMo#Cancelled">
+        <rdf:type rdf:resource="http://www.dlr-woods.de/NeMo#TripStatus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#Denied -->
+
+    <owl:NamedIndividual rdf:about="http://www.dlr-woods.de/NeMo#Denied">
+        <rdf:type rdf:resource="http://www.dlr-woods.de/NeMo#PaymentStatus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#Performed -->
+
+    <owl:NamedIndividual rdf:about="http://www.dlr-woods.de/NeMo#Performed">
+        <rdf:type rdf:resource="http://www.dlr-woods.de/NeMo#TripStatus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#Permitted -->
+
+    <owl:NamedIndividual rdf:about="http://www.dlr-woods.de/NeMo#Permitted">
+        <rdf:type rdf:resource="http://www.dlr-woods.de/NeMo#PaymentStatus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#Planned -->
+
+    <owl:NamedIndividual rdf:about="http://www.dlr-woods.de/NeMo#Planned">
+        <rdf:type rdf:resource="http://www.dlr-woods.de/NeMo#TripStatus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#Rejected -->
+
+    <owl:NamedIndividual rdf:about="http://www.dlr-woods.de/NeMo#Rejected">
+        <rdf:type rdf:resource="http://www.dlr-woods.de/NeMo#TripStatus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#Started -->
+
+    <owl:NamedIndividual rdf:about="http://www.dlr-woods.de/NeMo#Started">
+        <rdf:type rdf:resource="http://www.dlr-woods.de/NeMo#TripStatus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.dlr-woods.de/NeMo#Unplanned -->
+
+    <owl:NamedIndividual rdf:about="http://www.dlr-woods.de/NeMo#Unplanned">
+        <rdf:type rdf:resource="http://www.dlr-woods.de/NeMo#TripStatus"/>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.26.2023-07-17T20:34:13Z) https://github.com/owlcs/owlapi -->
+

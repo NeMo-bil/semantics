@@ -1,0 +1,1263 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.intermodal_ontology.de/core#"
+     xml:base="http://www.intermodal_ontology.de/core"
+     xmlns:dc="http://purl.org/dc/elements/1.1/"
+     xmlns:bfo="http://purl.obolibrary.org/obo/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:www="https://www.commoncoreontologies.org/"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#"
+     xmlns:terms="http://purl.org/dc/terms/"
+     xmlns:io-core="http://www.intermodal_ontology.de/core">
+    <owl:Ontology rdf:about="http://www.intermodal_ontology.de/core">
+        <owl:versionIRI rdf:resource="http://www.intermodal_ontology.de/core/0.0.1"/>
+        <owl:imports rdf:resource="http://purl.obolibrary.org/obo/bfo/2020/bfo-core.owl"/>
+        <owl:imports rdf:resource="http://purl.org/geojson/vocab#"/>
+        <owl:imports rdf:resource="https://www.commoncoreontologies.org/2024-11-06/GeospatialOntology"/>
+        <dc:contributor xml:lang="en">Samir Kipper</dc:contributor>
+        <terms:description xml:lang="en">the ontology is meant to serve as the hub for other traffic related ontologies.</terms:description>
+        <rdfs:label xml:lang="en">Intermodal Core Ontology</rdfs:label>
+        <owl:versionInfo xml:lang="en">version 0.1</owl:versionInfo>
+        <skos:prefLabel xml:lang="en">IO Core</skos:prefLabel>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2002/07/owl#qualifiedCardinality -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2002/07/owl#qualifiedCardinality"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#hasTransportationTask -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#hasTransportationTask">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000196"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Agent"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#TransportationTask"/>
+        <rdfs:label xml:lang="en">has transportation task</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#journeyByMeans -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#journeyByMeans">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Journey"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#Vehicle"/>
+        <rdfs:comment xml:lang="en">this property is used to instantiate classes and properties concerning means and Journeying</rdfs:comment>
+        <rdfs:label xml:lang="en">journey by means</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#journeyEndsAtLocation -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#journeyEndsAtLocation">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Journey"/>
+        <rdfs:range>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000006"/>
+                    <rdf:Description rdf:about="http://www.intermodal_ontology.de/core#Agent"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:range>
+        <rdfs:label xml:lang="en">journey ends at location</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#journeyEndsAtTime -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#journeyEndsAtTime">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Journey"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#ArrivalTime"/>
+        <rdfs:label xml:lang="en">journey ends at time</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#journeyGoesAlongRoute -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#journeyGoesAlongRoute">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Journey"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#Route"/>
+        <rdfs:label xml:lang="en">journey goes along route</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#journeyHasStop -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#journeyHasStop">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000117"/>
+        <owl:inverseOf rdf:resource="http://www.intermodal_ontology.de/core#stopOnJourney"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Journey"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#Stop"/>
+        <rdfs:label xml:lang="en">journey has stop</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#journeyStartsAtLocation -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#journeyStartsAtLocation">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Journey"/>
+        <rdfs:range>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000006"/>
+                    <rdf:Description rdf:about="http://www.intermodal_ontology.de/core#Agent"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:range>
+        <rdfs:label xml:lang="en">journey starts at location</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#journeyStartsAtTime -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#journeyStartsAtTime">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Journey"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#DepartureTime"/>
+        <rdfs:label xml:lang="en">journey starts at time</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#journeyTakesPlaceAtTime -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#journeyTakesPlaceAtTime">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Journey"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#JourneyTime"/>
+        <rdfs:label xml:lang="en">journey takes place at time</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#journeyingEndsAtTime -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#journeyingEndsAtTime">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000199"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Journeying"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#ArrivalTime"/>
+        <rdfs:label xml:lang="en">journeying ends at time</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#journeyingEndsWith -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#journeyingEndsWith">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000117"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Journeying"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#Arriving"/>
+        <owl:propertyDisjointWith rdf:resource="http://www.intermodal_ontology.de/core#journyingStartsWith"/>
+        <rdfs:label xml:lang="en">journeying ends with</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#journeyingStartsAtTime -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#journeyingStartsAtTime">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000199"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Journeying"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#DepartureTime"/>
+        <rdfs:label xml:lang="en">journeying starts at time</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#journeyingTakesPlaceAtTime -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#journeyingTakesPlaceAtTime">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000199"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Journeying"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#JourneyTime"/>
+        <rdfs:label xml:lang="en">journeying takes places at time</rdfs:label>
+        <skos:definition xml:lang="en">journeying j takes places at time t if t is a 1 dimentional spatial region and j occupies the temporal region t</skos:definition>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#journyingStartsWith -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#journyingStartsWith">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000117"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Journeying"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#Departing"/>
+        <rdfs:label xml:lang="en">journeying starts with</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#movingEndsWith -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#movingEndsWith">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000117"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Relocating"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#Stopping"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#movingStartsWith -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#movingStartsWith">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000117"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Relocating"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#Starting"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#routeContainedIn -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#routeContainedIn">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Route"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#ModeOfTransportation"/>
+        <rdfs:label xml:lang="en">route contained in</rdfs:label>
+        <skos:definition xml:lang="en">a Route is contained in a stationary agent, if the route is in a Site, that is defined with respekt to the agent or on a fiat object boundary of a stationary agent.</skos:definition>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#standsOnMode -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#standsOnMode">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000171"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#TransportNetworkElement"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#ModeOfTransportation"/>
+        <rdfs:label xml:lang="en">stands on mode</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#stopOnJourney -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#stopOnJourney">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000132"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Stop"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#Journey"/>
+        <rdfs:label xml:lang="en">stop on journey</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#takesPartInJourney -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#takesPartInJourney">
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Agent"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#Journey"/>
+        <rdfs:label xml:lang="en">takes part in journey</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#usesMode -->
+
+    <owl:ObjectProperty rdf:about="http://www.intermodal_ontology.de/core#usesMode">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.intermodal_ontology.de/core#Vehicle"/>
+        <rdfs:range rdf:resource="http://www.intermodal_ontology.de/core#ModeOfTransportation"/>
+        <rdfs:label xml:lang="en">uses mode</rdfs:label>
+        <skos:definition xml:lang="en">a means of transportation uses a mode of transportion, if the process of moving, that the means participates in can be environed in the mode of transportation</skos:definition>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Agent -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Agent">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000004"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.intermodal_ontology.de/core#hasTransportationTask"/>
+                        <owl:someValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#TransportationTask"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000004"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000056"/>
+                <owl:someValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Journeying"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000003"/>
+                    <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000006"/>
+                </owl:unionOf>
+            </owl:Class>
+        </owl:disjointWith>
+        <rdfs:label xml:lang="en">agent</rdfs:label>
+        <skos:definition xml:lang="en">An Agent is any indepent continuant, that is not a spatial region and can have a role or a function.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Air -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Air">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#ModeOfTransportation"/>
+        <rdfs:label xml:lang="en">air</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#AirBasedVehicle -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#AirBasedVehicle">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#Vehicle"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.intermodal_ontology.de/core#usesMode"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Air"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">air based vehicle</rdfs:label>
+        <skos:definition xml:lang="en">an air basedvehicle is a vehicle, that only uses the mode of transportation air.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Arrival -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Arrival">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000011"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000153"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#ArrivalTime"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://www.intermodal_ontology.de/core#Departure"/>
+        <rdfs:label xml:lang="en">arrival</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#ArrivalTime -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#ArrivalTime">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000203"/>
+        <rdfs:label xml:lang="en">arrival time</rdfs:label>
+        <skos:definition xml:lang="en">the arrivaltime is the instant, at which a the process of Journeying ends</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Arriving -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Arriving">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.intermodal_ontology.de/core#Stopping"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000132"/>
+                        <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Journeying"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000035"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000200"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Arrival"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <owl:disjointWith rdf:resource="http://www.intermodal_ontology.de/core#Departing"/>
+        <rdfs:label xml:lang="en">arriving</rdfs:label>
+        <skos:definition xml:lang="en">Arriving is the process boundary of journeying that indicates the end of a Journey.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#BeingStationary -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#BeingStationary">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000015"/>
+        <owl:disjointWith rdf:resource="http://www.intermodal_ontology.de/core#Moving"/>
+        <rdfs:label xml:lang="en">being stationary</rdfs:label>
+        <skos:definition xml:lang="en">Being Stationary is the Process of an Agent and each object part of the Agent remaining in Place relative to all of its surroundings.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#CircularConnection -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#CircularConnection">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#LinearElementConnection"/>
+        <rdfs:label xml:lang="en">circular connection</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#ControlElement -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#ControlElement">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#Agent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.intermodal_ontology.de/core#hasTransportationTask"/>
+                <owl:someValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#ControlElementTask"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">control element</rdfs:label>
+        <skos:definition xml:lang="en">a control element is an agent that is ascribed a control element task.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#ControlElementTask -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#ControlElementTask">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#TransportationTask"/>
+        <rdfs:label xml:lang="en">control element task</rdfs:label>
+        <skos:definition xml:lang="en">a control element task is a transportation task, that has a significant impact on the overall flow of transportation.</skos:definition>
+        <skos:example xml:lang="en">a traffic light is given the task to indicate which cars can have the right to drive.</skos:example>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Departing -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Departing">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.intermodal_ontology.de/core#Starting"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000132"/>
+                        <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Journeying"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000035"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000200"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Departure"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">departing</rdfs:label>
+        <skos:definition xml:lang="en">Departing is the process boundary of Journeying that indicates the beginning of a Journey</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Departure -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Departure">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000011"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000153"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#DepartureTime"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">departure</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#DepartureTime -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#DepartureTime">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000203"/>
+        <rdfs:label xml:lang="en">departure time</rdfs:label>
+        <skos:definition xml:lang="en">the departure time is the instant, at which the process of journeying begins.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#GoverningAgent -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#GoverningAgent">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#Agent"/>
+        <rdfs:label xml:lang="en">governing agent</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#GoverningTask -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#GoverningTask">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#TransportationTask"/>
+        <rdfs:label xml:lang="en">governing task</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Journey -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Journey">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000011"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000153"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#JourneyTime"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000216"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Route"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">journey</rdfs:label>
+        <skos:definition xml:lang="en">A Journey is the spatiotemporal region occupied by Journeying</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#JourneyTime -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#JourneyTime">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000202"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000222"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#DepartureTime"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000224"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#ArrivalTime"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">journey time</rdfs:label>
+        <skos:definition xml:lang="en">the journey time is the connected interval of time, that is started by the departuretime and is ended by the arrivaltime</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Journeying -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Journeying">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000015"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000200"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Journey"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.intermodal_ontology.de/core#journeyingEndsWith"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Arriving"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.intermodal_ontology.de/core#journyingStartsWith"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Departing"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">journeying</rdfs:label>
+        <skos:definition xml:lang="en">Journeying is the process of a group of one or more participants changing their location from one point to another</skos:definition>
+        <skos:scopeNote xml:lang="en">This class serves as an abstract class, that ties in all necessary conecpts revolving around a journey and needs no direct instantiation</skos:scopeNote>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Land -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Land">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#ModeOfTransportation"/>
+        <rdfs:label xml:lang="en">land</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#LandBasedVehicle -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#LandBasedVehicle">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#Vehicle"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.intermodal_ontology.de/core#usesMode"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Land"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">land based vehicle</rdfs:label>
+        <skos:definition xml:lang="en">a land based vehicle is any vehicle, that uses the mode of transportation land</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#LinearElement -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#LinearElement">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#TransportNetworkElement"/>
+        <rdfs:label xml:lang="en">linear element</rdfs:label>
+        <skos:definition xml:lang="en">a linear element is a transport network element, through which routes or ways are defined</skos:definition>
+        <skos:example xml:lang="en">a street can define one or more routes for street vehicles to drive along.</skos:example>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#LinearElementConnection -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#LinearElementConnection">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#NonLinearElement"/>
+        <rdfs:label xml:lang="en">linear element connection</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#LinearElementSegment -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#LinearElementSegment">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#LinearElement"/>
+        <rdfs:label xml:lang="en">linear element segment</rdfs:label>
+        <skos:altLabel xml:lang="en">edge element</skos:altLabel>
+        <skos:definition xml:lang="en">a linear element is a transport network element, through which ways are defined.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#LinearIntersection -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#LinearIntersection">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#LinearElementConnection"/>
+        <rdfs:label xml:lang="en">linear intersection</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#ModeOfTransportation -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#ModeOfTransportation">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000141"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000183"/>
+                <owl:someValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Journeying"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">mode of transportation</rdfs:label>
+        <owl:deprecated xml:lang="en">the class will be reevaluated at a later stage and integrated properly via the geospatial ontology.</owl:deprecated>
+        <skos:definition xml:lang="en">a mode of transportation is any stationary Agent, that can contain a Route and thereby environ the process of journeying</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#MovableAgent -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#MovableAgent">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#Agent"/>
+        <rdfs:label xml:lang="en">movable agent</rdfs:label>
+        <skos:definition xml:lang="en">a movable agent is any agent, that can participate in the process of moving</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Moving -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Moving">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000015"/>
+        <rdfs:comment xml:lang="en">Definition is taken from the Stanford wordnet move.v.03</rdfs:comment>
+        <rdfs:label xml:lang="en">moving</rdfs:label>
+        <skos:definition xml:lang="en">moving is the process of  a material entity changing its position or performing a nontranslational motion</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#MultiModalVehicle -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#MultiModalVehicle">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#Vehicle"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.intermodal_ontology.de/core#usesMode"/>
+                <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.intermodal_ontology.de/core#ModeOfTransportation"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">multi modal vehicle</rdfs:label>
+        <skos:definition xml:lang="en">a multi modal vehicle is a vehicle, that is capable of using at least two modes of transportation</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#NonLinearElement -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#NonLinearElement">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#TransportNetworkElement"/>
+        <rdfs:label xml:lang="en">non-linear element</rdfs:label>
+        <skos:altLabel xml:lang="en">node element</skos:altLabel>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Relocating -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Relocating">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.intermodal_ontology.de/core#Journeying"/>
+                    <owl:Class>
+                        <owl:complementOf>
+                            <owl:Restriction>
+                                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000117"/>
+                                <owl:someValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Stopping"/>
+                            </owl:Restriction>
+                        </owl:complementOf>
+                    </owl:Class>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#Moving"/>
+        <rdfs:label xml:lang="en">relocating</rdfs:label>
+        <skos:definition xml:lang="en">Relocating is the process of an Agent changing its location from one point to another without being stationary at any point in time.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Rotating -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Rotating">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#Moving"/>
+        <rdfs:comment xml:lang="en">The axis can be given relative to the earth (eg rotating from east to west) or relative to the agent itself.</rdfs:comment>
+        <rdfs:label xml:lang="en">rotating</rdfs:label>
+        <skos:definition xml:lang="en">rotating is the process of an Agent changing its orientiation relative to a given axis.</skos:definition>
+        <skos:example xml:lang="en">This crane rotates along an axis through its center of mass.</skos:example>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Route -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Route">
+        <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000205"/>
+        <rdfs:label xml:lang="en">route</rdfs:label>
+        <skos:definition xml:lang="en">a Route is a continuous Object Track that is given by a set of Waypoints and a Set of Ways.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Space -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Space">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#ModeOfTransportation"/>
+        <rdfs:label xml:lang="en">space</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#SpaceBasedVehicle -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#SpaceBasedVehicle">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#Vehicle"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.intermodal_ontology.de/core#usesMode"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Space"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">space based vehicle</rdfs:label>
+        <skos:definition xml:lang="en">a space based vehicle is a vehicle, that only uses the mode of transportation space.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Starting -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Starting">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000035"/>
+        <rdfs:label xml:lang="en">starting</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Stop -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Stop">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000011"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.intermodal_ontology.de/core#stopOnJourney"/>
+                <owl:someValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Journey"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000153"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#StopTime"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">stop</rdfs:label>
+        <skos:definition xml:lang="en">a stop is a spatiotemporal region that is contained in a journey at which the process of being stationary is an occurent part of journeying</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#StopArea -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#StopArea">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#NonLinearElement"/>
+        <rdfs:label xml:lang="en">stop area</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#StopTime -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#StopTime">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000202"/>
+        <rdfs:label xml:lang="en">stop time</rdfs:label>
+        <skos:definition xml:lang="en">the temporal interval, that the spatiotemporal region &quot;stop&quot; projects onto</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Stopping -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Stopping">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000035"/>
+        <rdfs:label xml:lang="en">stopping</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#TransportNetworkElement -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#TransportNetworkElement">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#Agent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000183"/>
+                <owl:someValuesFrom>
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://www.intermodal_ontology.de/core#Moving"/>
+                            <rdf:Description rdf:about="http://www.intermodal_ontology.de/core#Stopping"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">transport network element</rdfs:label>
+        <skos:definition xml:lang="en">a transport network element is an Agent that environs moving or being stationary.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#TransportationTask -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#TransportationTask">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <owl:Class>
+                        <owl:unionOf rdf:parseType="Collection">
+                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000023"/>
+                            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/BFO_0000034"/>
+                        </owl:unionOf>
+                    </owl:Class>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/BFO_0000054"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:unionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://www.intermodal_ontology.de/core#BeingStationary"/>
+                                    <rdf:Description rdf:about="http://www.intermodal_ontology.de/core#Journeying"/>
+                                    <rdf:Description rdf:about="http://www.intermodal_ontology.de/core#Moving"/>
+                                </owl:unionOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000017"/>
+        <rdfs:label xml:lang="en">transportation task</rdfs:label>
+        <skos:definition xml:lang="en">A transportation task is any Role or Function that can be given to an Agent participating in a Journey.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#TransportingAgent -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#TransportingAgent">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#TransportationTask"/>
+        <rdfs:label xml:lang="en">transporting agent</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#TurningPoint -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#TurningPoint">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#Waypointer"/>
+        <rdfs:label xml:lang="en">turning point</rdfs:label>
+        <skos:definition xml:lang="en">a turning point is a waypointer, that indicates the position at which an agent with the role of means of transportation needs to change its direction.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Vehicle -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Vehicle">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#MovableAgent"/>
+        <rdfs:label xml:lang="en">vehicle</rdfs:label>
+        <skos:example xml:lang="en">A vehicle is an agent, that can convey other agents.</skos:example>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Water -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Water">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#ModeOfTransportation"/>
+        <rdfs:label xml:lang="en">water</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#WaterBasedVehicle -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#WaterBasedVehicle">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#Vehicle"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.intermodal_ontology.de/core#usesMode"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Water"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:label xml:lang="en">water based vehicle</rdfs:label>
+        <skos:definition xml:lang="en">a water based vehicle is a vehicle, that only uses the mode of transportation water.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Way -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Way">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#Route"/>
+        <rdfs:label xml:lang="en">way</rdfs:label>
+        <skos:definition xml:lang="en">a way is an object track that can be expressed as a continuously differentiable curve and is connected with exactly two waypoints.</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Waypoint -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Waypoint">
+        <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00000170"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.intermodal_ontology.de/core#hasTransportationTask"/>
+                <owl:allValuesFrom rdf:resource="http://www.intermodal_ontology.de/core#Waypointer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">it can be seen as an imaginary flag at some point, at which an action is necessary. It serves to link the spatial region at which an action is needed to one of the waypointer tasks.</rdfs:comment>
+        <rdfs:label xml:lang="en">waypoint</rdfs:label>
+        <skos:definition xml:lang="en">a waypoint is a stationary agent, that is also an immaterial entity at which an action is needed</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Waypointer -->
+
+    <owl:Class rdf:about="http://www.intermodal_ontology.de/core#Waypointer">
+        <rdfs:subClassOf rdf:resource="http://www.intermodal_ontology.de/core#TransportationTask"/>
+        <rdfs:label xml:lang="en">waypointer</rdfs:label>
+        <skos:definition xml:lang="en">a waypoint is a role given to a waypointer, that is located in a site or a material entity at which some action (process of process boundary) is required</skos:definition>
+    </owl:Class>
+    
+
+
+    <!-- https://purl.org/geojson/vocab#Feature -->
+
+    <rdf:Description rdf:about="https://purl.org/geojson/vocab#Feature">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000019"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://purl.org/geojson/vocab#FeatureCollection -->
+
+    <rdf:Description rdf:about="https://purl.org/geojson/vocab#FeatureCollection">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000019"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://purl.org/geojson/vocab#GeometryCollection -->
+
+    <rdf:Description rdf:about="https://purl.org/geojson/vocab#GeometryCollection">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000031"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://purl.org/geojson/vocab#LineString -->
+
+    <rdf:Description rdf:about="https://purl.org/geojson/vocab#LineString">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000026"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://purl.org/geojson/vocab#MultiLineString -->
+
+    <rdf:Description rdf:about="https://purl.org/geojson/vocab#MultiLineString">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000026"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://purl.org/geojson/vocab#MultiPoint -->
+
+    <rdf:Description rdf:about="https://purl.org/geojson/vocab#MultiPoint">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000018"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://purl.org/geojson/vocab#MultiPolygon -->
+
+    <rdf:Description rdf:about="https://purl.org/geojson/vocab#MultiPolygon">
+        <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00001130"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://purl.org/geojson/vocab#Point -->
+
+    <rdf:Description rdf:about="https://purl.org/geojson/vocab#Point">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000018"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://purl.org/geojson/vocab#Polygon -->
+
+    <rdf:Description rdf:about="https://purl.org/geojson/vocab#Polygon">
+        <rdfs:subClassOf rdf:resource="https://www.commoncoreontologies.org/ont00001130"/>
+    </rdf:Description>
+    
+
+
+    <!-- https://www.commoncoreontologies.org/ont00000170 -->
+
+    <owl:Class rdf:about="https://www.commoncoreontologies.org/ont00000170"/>
+    
+
+
+    <!-- https://www.commoncoreontologies.org/ont00000205 -->
+
+    <owl:Class rdf:about="https://www.commoncoreontologies.org/ont00000205"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#BurningAgent -->
+
+    <owl:NamedIndividual rdf:about="http://www.intermodal_ontology.de/core#BurningAgent">
+        <rdf:type rdf:resource="http://www.intermodal_ontology.de/core#TransportingAgent"/>
+        <rdfs:label xml:lang="en">burning agent</rdfs:label>
+        <skos:definition xml:lang="en">an agent is given the task of burning agent, if it has a fiat object part or is itself a fiat object part, that can burn energy to facilitate moving</skos:definition>
+        <skos:example xml:lang="en">an engine</skos:example>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#CarryingAgent -->
+
+    <owl:NamedIndividual rdf:about="http://www.intermodal_ontology.de/core#CarryingAgent">
+        <rdf:type rdf:resource="http://www.intermodal_ontology.de/core#TransportingAgent"/>
+        <rdfs:label xml:lang="en">carrying agent</rdfs:label>
+        <skos:definition xml:lang="en">an agent is given the role of carrying agent, it it is capable of carrying at least one agent with the role of transported agent.</skos:definition>
+        <skos:example xml:lang="en">a trunk</skos:example>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Destination -->
+
+    <owl:NamedIndividual rdf:about="http://www.intermodal_ontology.de/core#Destination">
+        <rdf:type rdf:resource="http://www.intermodal_ontology.de/core#Waypointer"/>
+        <rdfs:label xml:lang="en">destination</rdfs:label>
+        <skos:definition>a waypoint W receives the role of origin, if J is an instance of journeying whose process boundary &quot;arriving&quot;  spatially projects onto W.</skos:definition>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#MeansOfTransportation -->
+
+    <owl:NamedIndividual rdf:about="http://www.intermodal_ontology.de/core#MeansOfTransportation">
+        <rdf:type rdf:resource="http://www.intermodal_ontology.de/core#TransportingAgent"/>
+        <rdfs:label xml:lang="en">means of transportation</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#MovingAgent -->
+
+    <owl:NamedIndividual rdf:about="http://www.intermodal_ontology.de/core#MovingAgent">
+        <rdf:type rdf:resource="http://www.intermodal_ontology.de/core#TransportingAgent"/>
+        <rdfs:label xml:lang="en">moving agent</rdfs:label>
+        <skos:definition xml:lang="en">an agent A carries the task of moving agent if it has a fiat object part or is itself a fiat object of an agent, if A is capable of moving.</skos:definition>
+        <skos:example xml:lang="en">a wheel on a car</skos:example>
+        <skos:scopeNote xml:lang="en">definition not well defined</skos:scopeNote>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#NavigatingAgent -->
+
+    <owl:NamedIndividual rdf:about="http://www.intermodal_ontology.de/core#NavigatingAgent">
+        <rdf:type rdf:resource="http://www.intermodal_ontology.de/core#TransportationTask"/>
+        <rdfs:label xml:lang="en">navigating agent</rdfs:label>
+        <skos:definition xml:lang="en">an Agent A is given the task of navigating agent, if it has some means of identifying the correct waypoints to go along the correct route.</skos:definition>
+        <skos:example xml:lang="en">google maps</skos:example>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Origin -->
+
+    <owl:NamedIndividual rdf:about="http://www.intermodal_ontology.de/core#Origin">
+        <rdf:type rdf:resource="http://www.intermodal_ontology.de/core#Waypointer"/>
+        <rdfs:label xml:lang="en">origin</rdfs:label>
+        <skos:definition xml:lang="en">a waypoint W receives the role of origin, if J is an instance of journeying whose process boundary &quot;departing&quot;  spatially projects onto W.</skos:definition>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#Stoppoint -->
+
+    <owl:NamedIndividual rdf:about="http://www.intermodal_ontology.de/core#Stoppoint">
+        <rdf:type rdf:resource="http://www.intermodal_ontology.de/core#Waypointer"/>
+        <rdfs:label xml:lang="en">stop point</rdfs:label>
+        <skos:definition xml:lang="en">a waypoint W receives the role of stoppoint, if S is an instance of a Stop on a Journey J, and S spatially projects onto W.</skos:definition>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#TransportedAgent -->
+
+    <owl:NamedIndividual rdf:about="http://www.intermodal_ontology.de/core#TransportedAgent">
+        <rdf:type rdf:resource="http://www.intermodal_ontology.de/core#TransportationTask"/>
+        <rdfs:label xml:lang="en">transported agent</rdfs:label>
+        <skos:definition xml:lang="en">an agent is a transported agent, if it participates in a process of journeying and bears none of the transporting agent tasks</skos:definition>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#TurnLeft -->
+
+    <owl:NamedIndividual rdf:about="http://www.intermodal_ontology.de/core#TurnLeft">
+        <rdf:type rdf:resource="http://www.intermodal_ontology.de/core#TurningPoint"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#TurnRight -->
+
+    <owl:NamedIndividual rdf:about="http://www.intermodal_ontology.de/core#TurnRight">
+        <rdf:type rdf:resource="http://www.intermodal_ontology.de/core#TurningPoint"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.intermodal_ontology.de/core#VehicleOperator -->
+
+    <owl:NamedIndividual rdf:about="http://www.intermodal_ontology.de/core#VehicleOperator">
+        <rdf:type rdf:resource="http://www.intermodal_ontology.de/core#GoverningTask"/>
+        <rdfs:label xml:lang="en">vehicle operator</rdfs:label>
+    </owl:NamedIndividual>
+    <rdf:Description>
+        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+    </rdf:Description>
+    <rdf:Description>
+        <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:qualifiedCardinality>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.26.2023-07-17T20:34:13Z) https://github.com/owlcs/owlapi -->
+

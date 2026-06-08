@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
+    <uri id="Imports Wizard Entry" name="http://www.intermodal_ontology.de/core/0.0.1" uri="file:////wsl.localhost/Ubuntu/home/kipp_sa/git/intermove_semantics/src/core/io-core.rdf"/>
+    <uri id="User Entered Import Resolution" name="https://www.commoncoreontologies.org/2024-11-06/GeospatialOntology" uri="file:////wsl.localhost/Ubuntu/home/kipp_sa/git/nemobil_semantics/src/imported/GeospatialOntology.ttl"/>
+    <uri id="User Entered Import Resolution" name="http://IO-core.dlr/0.0.1" uri="file:////wsl.localhost/Ubuntu/home/kipp_sa/git/nemobil_semantics/src/core/io-core.rdf"/>
+    <uri id="Imports Wizard Entry" name="http://purl.org/geojson/vocab#" uri="file:////wsl.localhost/Ubuntu/home/kipp_sa/git/nemobil_semantics/src/imported/GeoJSON.rdf"/>
+    <group id="Folder Repository, directory=file:////wsl.localhost/Ubuntu/home/kipp_sa/git/nemobil_semantics/src/, recursive=true, Auto-Update=true, version=2" prefer="public" xml:base="">
+        <uri id="Automatically generated entry, Timestamp=1765178832683" name="http://www.intermodal_ontology.de/core" uri="core/io-core.rdf"/>
+        <uri id="Automatically generated entry, Timestamp=1765178832683" name="http:www.dlr-woods.de/NeMo" uri="nemo_ontology.rdf"/>
+    </group>
+</catalog>
